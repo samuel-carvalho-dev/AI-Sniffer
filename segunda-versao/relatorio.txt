@@ -1,7 +1,0 @@
-Aqui está a explicação do que aconteceu na sua rede:
-
-1. A sua rede recebeu um total de 5636 pacotes, que são pequenas unidades de dados que viajam pela internet.
-2. A maioria desses dados foi classificada como "Outro" (3805) e "Web" (1778), que são as categorias de tráfego mais comuns.
-3. Houve um tráfego muito pequeno de "Rede local" (39) e "DNS" (14), sendo que DNS é o sistema que traduz nomes de sites em endereços de IP.
-4. O aparelho "TV" foi o que mais fez perguntas ARP (15), que é um protocolo usado para descobrir quem é quem dentro da rede local.
-5. Tudo parece estar normal, pois o tráfego está concentrado em categorias comuns e os aparelhos estão apenas se comunicando entre si.
