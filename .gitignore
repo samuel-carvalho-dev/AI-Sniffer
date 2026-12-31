@@ -1,0 +1,8 @@
+# Dados da sua casa: nunca vão para o GitHub
+aparelhos.json
+relatorios/
+*.pcap
+*.pcapng
+
+__pycache__/
+.venv/

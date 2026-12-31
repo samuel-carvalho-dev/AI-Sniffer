@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sniff da rede</title>
+<style>
+:root { --fundo:#f9f9f9; --cartao:#fff; --texto:#191919; --apoio:#666; --linha:#e7e7e7; --eixo:#c2c2c2; --barra:#257de0;
+  --bom:#0aac23; --aviso:#fbb315; --critico:#dc3c3d; --neutro:#9c9c9c; }
+@media (prefers-color-scheme: dark) { :root { --fundo:#0b0b0b; --cartao:#191919; --texto:#efefef; --apoio:#9c9c9c;
+  --linha:#303030; --eixo:#474747; --barra:#338ced; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.55 "Segoe UI", system-ui, sans-serif }
+main { max-width:1040px; margin:0 auto; padding:40px 20px 64px }
+h1 { font-size:30px; line-height:1.2; margin:0 0 4px } h2 { font-size:19px; margin:40px 0 12px } h3 { font-size:17px; margin:4px 0 6px }
+p { margin:0 0 8px } .apoio,.nota,.prova,.vazio { color:var(--apoio) } .nota { font-size:14px }
+.demo { display:inline-block; border:1px solid var(--eixo); border-radius:4px; padding:2px 10px; font-size:14px; margin-bottom:14px }
+.cartao,.alerta { background:var(--cartao); border:1px solid var(--linha); border-radius:8px; padding:18px 20px }
+.numeros { display:grid; grid-template-columns:1.6fr repeat(4,1fr); gap:12px; margin-top:24px }
+.numeros .cartao { padding:14px 16px } .rotulo { color:var(--apoio); font-size:14px; margin:0 } .grande { font-size:25px; font-weight:600; line-height:1.25; margin:2px 0 0 }
+.ponto { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px }
+.ponto.bom { background:var(--bom) } .ponto.aviso { background:var(--aviso) } .ponto.critico { background:var(--critico) }
+.alertas { display:grid; gap:12px } .selo { font-size:14px; color:var(--apoio); display:flex; align-items:center; gap:8px; margin:0 } .selo::first-letter { text-transform:uppercase }
+.icone { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; font-size:11px; font-weight:700; color:#fff; background:var(--neutro) }
+.critico .icone { background:var(--critico) } .aviso .icone { background:var(--aviso); color:#0b0b0b } .neutro .icone { color:#0b0b0b }
+.dupla { display:grid; grid-template-columns:1fr 1fr; gap:20px } .dupla > * { min-width:0 }
+.linha { display:grid; grid-template-columns:minmax(0,42%) 1fr; gap:10px; align-items:center; padding:4px 0; font-size:14px } .linha:hover { background:var(--linha) }
+.nome { overflow-wrap:anywhere } .trilho { display:flex; align-items:center; gap:8px; border-left:1px solid var(--eixo) }
+.barra { height:14px; background:var(--barra); border-radius:0 4px 4px 0; flex:none } .valor { font-variant-numeric:tabular-nums }
+.rolagem { overflow-x:auto } table { width:100%; border-collapse:collapse; font-size:14px } th { text-align:left; color:var(--apoio); font-weight:600 }
+th,td { padding:8px 12px 8px 0; border-bottom:1px solid var(--linha); vertical-align:top } td { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; min-width:90px }
+@media (max-width:760px) { .numeros { grid-template-columns:1fr 1fr } .numeros .cartao:first-child { grid-column:1/-1 } .dupla { grid-template-columns:1fr } }
+.prova { white-space:pre-line } .rodape { margin-top:32px } ol { margin:0; padding-left:20px }
+@media print { .cartao,.alerta { break-inside:avoid } h2 { break-after:avoid } main { padding:0 } * { print-color-adjust:exact; -webkit-print-color-adjust:exact } }
+</style>
+</head>
+<body><main>
+$faixa
+<h1>Sniff da rede</h1>
+<p class="apoio">Captura de $data, durante $duracao segundos</p>
+<section class="numeros">
+  <div class="cartao"><p class="rotulo">Situação</p><p class="grande"><span class="ponto $cor"></span>$situacao</p></div>
+  <div class="cartao"><p class="rotulo">Alertas</p><p class="grande">$alertas</p></div>
+  <div class="cartao"><p class="rotulo">Pacotes</p><p class="grande">$pacotes</p></div>
+  <div class="cartao"><p class="rotulo">Volume</p><p class="grande">$volume</p></div>
+  <div class="cartao"><p class="rotulo">Aparelhos</p><p class="grande">$aparelhos</p><p class="rotulo">$desconhecidos fora da lista</p></div>
+</section>
+<h2>O que fazer agora</h2>
+<section class="cartao">$acoes</section>
+<h2>O que aconteceu</h2>
+<section class="cartao">$ia</section>
+<h2>Alertas</h2>
+<section class="alertas">$lista_alertas</section>
+<section class="dupla">
+  <div><h2>Pacotes por tipo</h2><div class="cartao">$tipos</div></div>
+  <div><h2>Sites mais procurados</h2><div class="cartao">$sites</div></div>
+</section>
+<h2>Com quem o PC conversou</h2>
+<section class="cartao">$tabela_destinos</section>
+<h2>Aparelhos da rede</h2>
+<section class="cartao">$tabela_aparelhos</section>
+<p class="nota rodape">Limites desta captura: o PC só enxerga o próprio tráfego e o que é anunciado para toda a rede. Um alerta é um motivo para conferir, não uma prova de ataque.</p>
+</main></body></html>
